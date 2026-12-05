@@ -1,20 +1,43 @@
-import React, { useEffect, useState, useContext } from 'react'
+import React, {useContext } from 'react'
 import AddButton from './addButton'
 import Counter from './counter'
+import {Label, ProgressBar} from "@heroui/react";
+import { useQuery } from '@tanstack/react-query'
 import { BasketContext } from './BasketContext'
 function Products() {
 
-    const [product , setProduct]=useState([])
     const { basket, setBasket } = useContext(BasketContext)
+
     async function FetchPro() {
-        const Products = await fetch("https://fakestoreapi.com/products")
-        const Data = await Products.json()
-        setProduct(Data)
+        const response = await fetch("https://fakestoreapi.com/products")
+
+        if (!response.ok) {
+            throw new Error("Failed to fetch products")
+        }
+        return response.json()
     }
     
-    useEffect(() => {
-        FetchPro()
-    }, [])
+   const { data: product, isLoading, isError, error, refetch } = useQuery({
+        queryKey: ['products'],
+        queryFn: FetchPro
+    })
+
+    if (isLoading) 
+        return(
+            <ProgressBar isIndeterminate aria-label="Loading" className="w-[40vw] pt-30 justify-self-center">
+                <Label className='text-blue-500 pb-2 font-bold'>Loading...</Label>
+                <ProgressBar.Track>
+                    <ProgressBar.Fill />
+                </ProgressBar.Track>
+            </ProgressBar>
+        ) 
+
+    if (isError) 
+        return(
+        <div className='w-full flex justify-center flex-col gap-5'>
+            <p className='text-red-500 text-2xl font-bold text-center'>{error.message}</p>
+            <button className='w-[30vw] mx-auto text-center border border-blue-500 rounded-2xl hover:bg-blue-500 duration-300 text-white font-bold p-2' onClick={()=>refetch()}>Retry</button>
+        </div>)
 
     function chouseFn(id,image,title,price) {
         if (basket.some(item => item.id === id)) {
