@@ -4,7 +4,7 @@ import Products from './products'
 
 function MainPage() {
   return (
-    <div className='min-h-screen h-full w-full bg-black flex flex-col pt-7 pl-10 pr-10 gap-y-10'>
+    <div className='min-h-screen h-full w-full bg-black flex flex-col pt-7 sm:pl-10 sm:pr-10 pr-2 pl-2 gap-y-10'>
         <div>
             <Header/>
         </div>

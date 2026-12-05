@@ -28,7 +28,7 @@ function Header() {
         </div>
         <div className='flex flex-row'>
             <Link to={"/basket"} className='border border-blue-500 rounded-2xl p-2 font-bold text-white flex justify-center items-center'>Basket</Link>
-            <span className='bg-red-500 w-6 h-6 flex justify-center font-bold items-center rounded-full absolute top-8 right-29'>{totalCount()}</span>
+            <span className='bg-red-500 w-5 h-5 sm:w-6 sm:h-6 flex justify-center font-bold items-center rounded-full absolute right-21 top-8 sm:top-8 sm:right-29'>{totalCount()}</span>
         </div>
     </div>
   )
